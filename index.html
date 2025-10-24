@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="menu-styles-v2.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="menu-header">
+            <h1 class="animated-text">Our Menu</h1>
+            <p class="subtitle">Discover Culinary Excellence</p>
+            
+            <nav class="category-filter">
+                <button class="active" data-category="all">
+                    <i class="fas fa-utensils"></i>
+                    All
+                </button>
+                <button data-category="appetizers">
+                    <i class="fas fa-cheese"></i>
+                    Appetizers
+                </button>
+                <button data-category="main">
+                    <i class="fas fa-drumstick-bite"></i>
+                    Main Course
+                </button>
+                <button data-category="desserts">
+                    <i class="fas fa-ice-cream"></i>
+                    Desserts
+                </button>
+            </nav>
+
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search our menu...">
+                    <button id="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            <!-- Menu items will be added here dynamically -->
+        </div>
+
+        <!-- Enhanced Rating Modal -->
+        <div class="modal" id="rating-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Rate this Dish</h2>
+                    <button class="close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="dish-preview">
+                    <div class="image-container">
+                        <img id="modal-dish-image" src="" alt="Dish">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <h3 id="modal-dish-name"></h3>
+                </div>
+
+                <div class="rating-section">
+                    <div class="rating-stars">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                    <div class="rating-label">Select your rating</div>
+                </div>
+
+                <div class="comment-section">
+                    <textarea id="rating-comment" 
+                        placeholder="Share your experience (optional)"></textarea>
+                    <div class="emoji-picker">
+                        <button>😋</button>
+                        <button>👨‍🍳</button>
+                        <button>🌟</button>
+                        <button>❤️</button>
+                    </div>
+                </div>
+
+                <button id="submit-rating" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit Review
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notification-container"></div>
+
+    <script src="menu-app.js"></script>
+</body>
+</html>
